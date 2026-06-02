@@ -1,10 +1,15 @@
 from sqlalchemy import create_engine
-import pandas as pd 
+# necessariopara trabalhar com .env
+from dotenv import load_dotenv
+import pandas as pd
+import os
 
-host = 'localhost'
-user = 'root'
-password = ''
-database = 'bd_aula06'
+load_dotenv()
+
+host = os.getenv ('DB_HOST')
+user = os.getenv('DB_USER')
+password =os.getenv('DB_ASSWORD')
+database = os.getenv('DB_DATABASE')
 
 engine = create_engine(
  f'mysql+pymysql://{user}:{password}@{host}/{database}'
